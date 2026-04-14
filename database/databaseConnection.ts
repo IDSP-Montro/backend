@@ -1,11 +1,12 @@
 import mysql from "mysql2/promise";
 
-const is_hosted = process.env.IS_HOSTED || false;
+const is_hosted = process.env.IS_HOSTED === "true";
+const password = process.env.DB_PASSWORD;
 
 const dbConfigHosted = {
   host: "mysql-montro-idsp-montro.j.aivencloud.com",
   user: "avnadmin",
-  password: "process.env.DB_PASSWORD",
+  password: password,
   database: "montro",
   port: 22664,
   multipleStatements: false,
@@ -22,7 +23,7 @@ const dbConfigLocal = {
 };
 
 const database: mysql.Pool = mysql.createPool(
-  is_hosted ? dbConfigHosted : dbConfigLocal
+  is_hosted ? dbConfigHosted : dbConfigLocal,
 );
 
 export default database;
